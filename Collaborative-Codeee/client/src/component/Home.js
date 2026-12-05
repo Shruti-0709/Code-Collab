@@ -40,7 +40,6 @@ function Home() {
           <div className="col-12 col-md-6">
             <div className="card">
               <div className="card-body text-center">
-                {/* <img src="/images/logo.png" className="img-fluid mx-auto d-block" style={{ maxWidth: "150px" }} /> */}
                 <h4>Enter the Room Id</h4>
                 <div className="form-group">
                   <input

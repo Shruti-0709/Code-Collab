@@ -36,7 +36,6 @@ function Editor({ socketRef, roomId, onCodeChange }) {
         init();
     }, []);
 
-    // Example fetch request from frontend to the backend
 useEffect(() => {
     const fetchCode = async () => {
       try {
@@ -45,7 +44,6 @@ useEffect(() => {
   
         if (data.success) {
           console.log('Code fetched:', data.code);
-          // Set the code to your editor or display it
         } else {
           console.error(data.message);
         }

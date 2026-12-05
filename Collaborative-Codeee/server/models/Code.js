@@ -1,4 +1,3 @@
-// models/Code.js
 const mongoose = require('mongoose');
 
 const codeSchema = new mongoose.Schema({

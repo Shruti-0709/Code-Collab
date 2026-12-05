@@ -83,7 +83,6 @@ if (process.env.NODE_ENV === 'production') {
     app.get('*', (_req, res) => res.sendFile(path.join(clientBuild, 'index.html')));
 }
 
-// Set up socket.io for real-time collaboration
 const userSocketMap = {};
 
 const getAllConnectedClients = (roomId) => {

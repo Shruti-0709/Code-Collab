@@ -95,7 +95,6 @@ function EditorPage() {
             return;
         }
         
-        // Capture the user-provided input from the new textarea
         const userInput = executionInputRef.current ? executionInputRef.current.value : "";
 
         setLoading(true);
@@ -187,7 +186,6 @@ function EditorPage() {
                         <button onClick={handleSaveCode} className="btn btn-success">Save Code</button>
                     </div>
 
-                    {/* New Input Field for Code Execution Input */}
                     <div className="mt-2">
                         <label htmlFor="codeInput" className="form-label">Input (if required):</label>
                         <textarea
