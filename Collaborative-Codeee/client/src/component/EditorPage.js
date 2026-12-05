@@ -1,3 +1,4 @@
+import { backendUrl } from '../backend';
 import React, { useEffect, useState, useRef } from 'react';
 import Client from './Client';
 import Editor from './Editor';
@@ -117,7 +118,7 @@ function EditorPage() {
         }
 
         try {
-            const response = await axios.post('http://localhost:5001/save-code', {
+            const response = await axios.post(backendUrl + '/save-code', {
                 roomId,
                 code,
             });

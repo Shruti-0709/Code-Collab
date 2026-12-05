@@ -1,44 +1,14 @@
+import { backendUrl } from '../backend';
 
-import axios from 'axios';
-
-const executeCode = async (code, languageChoice, inputData = "") => {
+export default async function executeCode(code, languageChoice, inputData = '') {
     try {
-        const response = await axios.post(
-            'https://code-compiler.p.rapidapi.com/v2',
-            {
-                LanguageChoice: languageChoice,  // Language code, e.g., "5" for Python
-                Program: code,
-                Input: inputData, // Now accepts user-provided input
-            },
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-RapidAPI-Host': 'code-compiler.p.rapidapi.com',
-                    'X-RapidAPI-Key': 'dfdd0e6370msh7713ca2e6f871aap1309b8jsn2a060f288bc8', // Replace with your API key if needed
-                },
-            }
-        );
-
-        // Log the full response for debugging purposes
-        console.log('API Response:', response.data);
-
-        if (response.data && response.data.Result !== undefined) {
-            return {
-                success: true,
-                output: response.data.Result || "No output received.",
-            };
-        } else {
-            return {
-                success: false,
-                output: "Unexpected response format or no output returned from the server.",
-            };
-        }
-    } catch (error) {
-        return {
-            success: false,
-            output: `Error: ${error.message}`,
-        };
+        const response = await fetch(backendUrl + '/api/execute', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code, languageChoice, inputData }),
+        });
+        return await response.json();
+    } catch {
+        return { success: false, output: 'Could not reach the compiler.' };
     }
-};
-
-export default executeCode;
+}

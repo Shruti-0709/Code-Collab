@@ -1,3 +1,4 @@
+import { backendUrl } from '../backend';
 import React, { useEffect, useRef } from "react";
 import "codemirror/mode/javascript/javascript";
 import "codemirror/theme/dracula.css";
@@ -39,7 +40,7 @@ function Editor({ socketRef, roomId, onCodeChange }) {
 useEffect(() => {
     const fetchCode = async () => {
       try {
-        const response = await fetch(`http://localhost:5001/get-code/${roomId}`);
+        const response = await fetch(`${backendUrl}/get-code/${roomId}`);
         const data = await response.json();
   
         if (data.success) {
